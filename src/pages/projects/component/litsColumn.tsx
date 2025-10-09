@@ -22,7 +22,6 @@ const ListColumn = ({ list, cards }: ColumnProps) => {
     const [newCard, setNewCard] = React.useState<string>("");
 
     const handleAddCard = async () => {
-        // console.log(`Adding card "${newCard}" to list ${list.id}`);
         // TODO: Gọi API để thêm card mới
         const rs = await useCardStore.getState().addCard({ "name": newCard, "board_id": list.board_id, "list_id": list.id, "creator_user_id": "1597671482354304001" });
         setNewCard("");
@@ -87,7 +86,6 @@ const ListColumn = ({ list, cards }: ColumnProps) => {
                                         }
                                     }}>
                                     <EditIcon className="hover-icon-board" sx={{ fontSize: "16px", opacity: 0, cursor: 'pointer' }} />
-
                                 </Box>
                             </Box>
                             {/* Danh sách card trong cột */}
@@ -107,6 +105,7 @@ const ListColumn = ({ list, cards }: ColumnProps) => {
                                     )}
                                 </Draggable>
                             ))}
+                            {provided.placeholder}
                             {/* Phần thêm card mới */}
                             <Box sx={{ width: 272, padding: "5px" }}>
                                 {addCardState === list.id.toString() ? (

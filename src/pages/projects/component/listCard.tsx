@@ -30,7 +30,7 @@ const ListCardComponent = ({ card }: listCardProps) => {
                     alignItems: "center",
                     backgroundColor: "white",
                     margin: "5px",
-                    marginTop: "8px",
+                    marginTop: "6px",
                     padding: "2px",
                     paddingLeft: "10px",
                     borderRadius: "5px",
